@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sizwe's liquor store</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+
+body { background:#f5f5f5; color:#222; }
+
+header {
+    background:#111;
+    color:white;
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header h1 { font-size:22px; }
+
+nav a {
+    color:white;
+    text-decoration:none;
+    margin-left:15px;
+    font-size:14px;
+}
+
+.hero {
+    background:#000;
+    color:white;
+    text-align:center;
+    padding:80px 20px;
+}
+
+.hero h2 { font-size:34px; margin-bottom:10px; }
+
+.section {
+    padding:50px 8%;
+}
+
+.products {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+    gap:20px;
+}
+
+.product {
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.05);
+    text-align:center;
+}
+
+.product h3 { margin:10px 0; }
+
+.product button {
+    background:#c49b63;
+    border:none;
+    padding:8px 15px;
+    color:white;
+    cursor:pointer;
+    border-radius:4px;
+}
+
+.cart {
+    background:white;
+    padding:20px;
+    margin-top:30px;
+    border-radius:8px;
+}
+
+.cart textarea {
+    width:100%;
+    height:80px;
+    margin-top:10px;
+}
+
+.cart button {
+    background:#25D366;
+    border:none;
+    padding:10px 20px;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:10px;
+    border-radius:4px;
+}
+
+footer {
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:25px;
+    margin-top:40px;
+}
+
+/* Age Gate */
+.age-gate {
+    position:fixed;
+    top:0; left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:9999;
+}
+.age-gate button {
+    margin:10px;
+    padding:10px 20px;
+    border:none;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="age-gate" id="ageGate">
+<h2>Are you 18 years or older?</h2>
+<button onclick="enterSite()">Yes</button>
+<button onclick="exitSite()">No</button>
+</div>
+
+<header>
+<h1>Soweto Spirits</h1>
+<nav>
+<a href="#">Home</a>
+<a href="#shop">Shop</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<h2>Your Local Liquor Store in Soweto</h2>
+<p>Order online. Collect in-store.</p>
+</section>
+
+<section class="section" id="shop">
+<h2>Popular Picks</h2>
+
+<div class="products">
+
+<div class="product">
+<h3>Whiskey 750ml</h3>
+<p>R249</p>
+<button onclick="addToCart('Whiskey 750ml - R249')">Add</button>
+</div>
+
+<div class="product">
+<h3>Vodka 750ml</h3>
+<p>R199</p>
+<button onclick="addToCart('Vodka 750ml - R199')">Add</button>
+</div>
+
+<div class="product">
+<h3>Castle Lager 6 Pack</h3>
+<p>R89</p>
+<button onclick="addToCart('Castle Lager 6 Pack - R89')">Add</button>
+</div>
+
+<div class="product">
+<h3>Red Wine</h3>
+<p>R129</p>
+<button onclick="addToCart('Red Wine - R129')">Add</button>
+</div>
+
+</div>
+
+<div class="cart">
+<h3>Your Pickup Order</h3>
+<textarea id="orderList" placeholder="Your selected items will appear here..."></textarea>
+<br>
+<button onclick="sendWhatsApp()">Send Order via WhatsApp</button>
+</div>
+
+</section>
+
+<footer id="contact">
+<p>📍 Soweto, South Africa</p>
+<p>📞 +27 11 XXX XXXX</p>
+<p>Open: Mon–Sun 9AM–8PM</p>
+</footer>
+
+<script>
+let order = [];
+
+function addToCart(item) {
+    order.push(item);
+    document.getElementById("orderList").value = order.join("\n");
+}
+
+function sendWhatsApp() {
+    let message = encodeURIComponent("Hello, I'd like to place a pickup order:\n\n" + order.join("\n"));
+    window.open("https://wa.me/2711XXXXXXX?text=" + message);
+}
+
+function enterSite() {
+    document.getElementById("ageGate").style.display = "none";
+}
+
+function exitSite() {
+    window.location.href = "https://www.google.com";
+}
+</script>
+
+</body>
+</html>
